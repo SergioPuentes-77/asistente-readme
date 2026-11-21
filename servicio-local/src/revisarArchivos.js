@@ -107,4 +107,4 @@ function revisarArchivos(archivos) {
   };
 }
 
-module.exports = { revisarArchivos };
+module.exports = { revisarArchivos, esArchivoDeClaves, lineasConClave, mensajeDeExcluidos };
