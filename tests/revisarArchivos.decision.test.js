@@ -78,9 +78,15 @@ for (const [id, entrada] of filasInvalidas) {
   });
 }
 
-// D-18: regla de seguridad (ADR-002), el resultado nunca incluye el valor de la clave
-test('D-18: el resultado no contiene el valor de la clave', () => {
-  const resultado = revisarArchivos([{ ruta: 'config.php', contenido: 'API_KEY=XXXX-0000' }]);
-  assert.deepStrictEqual(resultado.bloqueos, [{ ruta: 'config.php', linea: 1 }]);
-  assert.strictEqual(JSON.stringify(resultado).includes('XXXX-0000'), false);
+// D-18: regla de seguridad (ADR-002), el resultado nunca incluye el valor de la clave.
+// Corregida en la revisión: la versión de la IA solo probaba un archivo de código; ahora también
+// hay un `.env` con clave, para comprobar que su contenido tampoco sale en el resultado.
+test('D-18: el resultado no contiene el valor de ninguna clave (ni de código ni de .env)', () => {
+  const resultado = revisarArchivos([
+    { ruta: 'config.php', contenido: 'API_KEY=XXXX-0000' },
+    { ruta: '.env', contenido: 'DB_PASSWORD=abc123' },
+  ]);
+  const texto = JSON.stringify(resultado);
+  assert.strictEqual(texto.includes('XXXX-0000'), false);
+  assert.strictEqual(texto.includes('abc123'), false);
 });
