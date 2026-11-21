@@ -44,7 +44,7 @@ console.log(resultado);
 ## 5. Pruebas
 
 ```
-npm test          # pruebas automatizadas (16 pruebas)
+npm test          # pruebas automatizadas (75 pruebas)
 npm run lint      # análisis con ESLint y reglas de seguridad
 npm audit         # revisión de dependencias con vulnerabilidades conocidas
 ```
@@ -56,6 +56,8 @@ servicio-local/
   src/revisarArchivos.js          la función de revisión (HU-01)
   test/revisarArchivos.test.js    12 pruebas de la semana 5
   test/seguridad.test.js          4 pruebas de abuso de la semana 6
+tests/                            pruebas por tablas de la semana 7 (una por regla) y datos sintéticos en tests/datos/
+registro_pruebas.md               reglas, tablas de casos, revisión de las pruebas de la IA y cambios dañinos
 eslint.config.js                  configuración del linter con reglas de seguridad
 revision_seguridad.md             informe de la revisión de seguridad (semana 6)
 bitacora_ia.md                    registro del uso del asistente de código

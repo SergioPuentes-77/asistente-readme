@@ -102,12 +102,39 @@ Asistente usado: Claude (Anthropic), modo agente
 - **Verificación:** 0 avisos con las reglas nativas. El plugin `eslint-plugin-security` y `npm audit` quedan por ejecutar en el equipo del estudiante, y así se declara en `revision_seguridad.md`.
 - **Commit relacionado:** 6e53ae0, «Linter con reglas de seguridad»
 
+### Entrada 11 (semana 7)
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** «Para cada función con reglas, escribe la regla completa (el oráculo) y una tabla de casos con particiones de equivalencia, valores límite y una tabla de decisión para la función que combina condiciones.» El asistente propuso 4 reglas (`esArchivoDeClaves`, `lineasConClave`, `mensajeDeExcluidos` y `revisarArchivos`, que combina «es archivo de claves» con «tiene clave») y 56 filas.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Se revisó con las cinco preguntas de la semana. Los esperados salen del README (contrato de HU-01), no del código. Se anotaron como ambigüedades, sin inventar regla: cantidades negativas o decimales en el mensaje, carpeta llamada `.env`, `password=>x`, `contraseña=` y un valor de solo espacios (se decidió que cuenta como vacío). Las reglas que no existen no se probaron.
+- **Verificación:** Cada fila se contrastó con la regla escrita en `registro_pruebas.md`, sección 1. Las pruebas del primer intento no usaron el código para decidir ningún esperado.
+- **Commit relacionado:** bab59f4
+
+### Entrada 12 (semana 7)
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** A una sesión separada de IA, sin acceso al código, se le entregó solo la sección 1 del registro: «Escribe pruebas con `node:test` por tablas, con un comentario por fila, esperados fijos y exactos, `assert.throws` con `TypeError` y sin modificar el código.» Escribió 58 pruebas y las 74 del proyecto pasaron a la primera.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Que pasen a la primera no prueba que sean buenas. Con las tres preguntas se corrigió D-18 (solo probaba un archivo de código) y se descartó una prueba redundante del fixture. Al romper el código, un cambio (agregar `TOKEN` a la expresión regular) no fue detectado, y se agregaron los casos B-19 y B-20.
+- **Verificación:** Se rompió el código 13 veces, una a la vez, con `git restore` después de cada una: 12 cambios fallaron en la suite y 1 no (M10), que se corrigió. Al final, 75 de 75. Detalle en `registro_pruebas.md`, secciones 2 y 3. Ninguna prueba se ajustó para que pasara.
+- **Commit relacionado:** bab59f4 (tal como la generó la IA), 73d8b9d (revisión), 88f844c (casos agregados)
+
+### Entrada 13 (semana 7)
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** «Genera datos de prueba sintéticos de una tienda de barrio en Neiva: nombres ficticios, teléfonos del tipo 300 000 0000, tildes, ñ, apóstrofo, texto vacío, valores en cero, rutas de Windows, finales de línea `\r\n` y `\r`, y un `.env` con claves ficticias. Escribe el resultado esperado a mano a partir de las reglas.»
+- **Decisión:** Aceptada
+- **Por qué:** Cumple lo pedido: contexto local, ningún dato real y casos difíciles. Se revisó a mano que las líneas esperadas (línea 2 de `configuración.js` con `\r\n` y línea 3 de `conexión.js` con `\r` suelto) salgan de las reglas.
+- **Verificación:** El fixture está en `tests/datos/proyectoSintetico.js` y lo usa `tests/proyectoSintetico.test.js`. La prueba falla con los cambios dañinos M3, M4, M5, M6, M7, M9 y M11 (sección 3 del registro). Se revisó que los nombres y teléfonos sean inventados.
+- **Commit relacionado:** bab59f4
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 4 |
-| Aceptadas con cambios | 2 |
+| Aceptadas | 5 |
+| Aceptadas con cambios | 4 |
 | Rechazadas | 3 |
 | Mixtas (entrada 10) | 1 |
 
