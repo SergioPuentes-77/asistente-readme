@@ -41,6 +41,10 @@ const filas = [
   ['B-17', 'API_KEY=1 PASSWORD=2', [1]],
   // B-18: límite conocido (README), clave escrita con `:` no se detecta todavía
   ['B-18', 'password: abc', []],
+  // B-19: agregado en la revisión, la regla solo define API_KEY y PASSWORD; otro nombre no cuenta
+  ['B-19', 'TOKEN=abc', []],
+  // B-20: agregado en la revisión, el nombre debe ser exacto, `API_KE=` no es `API_KEY=`
+  ['B-20', 'API_KE=abc', []],
 ];
 
 for (const [id, entrada, esperado] of filas) {
