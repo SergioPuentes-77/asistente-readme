@@ -1,0 +1,36 @@
+# Pipeline de integración continua: corre las pruebas en cada push y cada pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Permisos mínimos: el pipeline solo necesita leer el código (revisión de configuración, hallazgo O-01)
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas (npm test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  calidad:
+    name: Linter y auditoría (informativo)
+    runs-on: ubuntu-latest
+    # No bloquea el pipeline: muestra avisos del linter y de dependencias para revisarlos.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run lint
+      - run: npm audit --audit-level=high

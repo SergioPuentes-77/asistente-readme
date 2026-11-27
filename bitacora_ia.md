@@ -129,12 +129,39 @@ Asistente usado: Claude (Anthropic), modo agente
 - **Verificación:** El fixture está en `tests/datos/proyectoSintetico.js` y lo usa `tests/proyectoSintetico.test.js`. La prueba falla con los cambios dañinos M3, M4, M5, M6, M7, M9 y M11 (sección 3 del registro). Se revisó que los nombres y teléfonos sean inventados.
 - **Commit relacionado:** bab59f4
 
+### Entrada 14 (entrega final)
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** «Con el repositorio, la bitácora y los documentos de las semanas 2 a 7, arma el informe final con las ocho secciones: cada afirmación con su evidencia, al menos tres casos de verificación de fases distintas y una reflexión ética que hable de este proyecto.»
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Se usaron solo casos reales del repositorio (expresión regular de la semana 5, `.ENV` de la semana 6, cambio no detectado de la semana 7). No se incluyó ningún caso inventado. Se declaró en el informe que solo se construyó la HU-01 y que el despliegue y el mantenimiento se documentaron en la última semana.
+- **Verificación:** Cada hash de commit citado se comprobó con `git log`; cada enlace a un archivo existe en el repositorio.
+- **Commit relacionado:** commit de esta entrega final
+
+### Entrada 15 (entrega final)
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** «Escribe un pipeline de GitHub Actions que ejecute las pruebas del proyecto y, aparte, el linter y la auditoría.»
+- **Decisión:** Aceptada con cambios
+- **Por qué:** El linter con el plugin de seguridad no se pudo ejecutar en el entorno de trabajo de la IA (semana 6). Por eso el trabajo de calidad se dejó en `continue-on-error: true`: informa, pero no vuelve rojo el pipeline sin que se haya visto antes.
+- **Verificación:** `npm test` pasa en una copia limpia (75 de 75). La ejecución real del pipeline se comprueba en la pestaña Actions de GitHub.
+- **Commit relacionado:** commit de esta entrega final
+
+### Entrada 16 (entrega final)
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** «Prepara 8 diapositivas para 10 minutos y el guion con tiempos; usa evidencias reales del repositorio, sin datos personales.»
+- **Decisión:** Aceptada
+- **Por qué:** Cumple la estructura pedida (problema, solución, IA por fase, verificación, ética, aprendizajes). Las pruebas mostradas son las del repositorio.
+- **Verificación:** Se ejecutó `npm test` y se copió el resultado real. Se cronometró el guion en voz alta: debe quedar en 10 minutos o menos.
+- **Commit relacionado:** commit de esta entrega final
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 5 |
-| Aceptadas con cambios | 4 |
+| Aceptadas | 6 |
+| Aceptadas con cambios | 6 |
 | Rechazadas | 3 |
 | Mixtas (entrada 10) | 1 |
 

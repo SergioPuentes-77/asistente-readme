@@ -60,6 +60,8 @@ tests/                            pruebas por tablas de la semana 7 (una por reg
 registro_pruebas.md               reglas, tablas de casos, revisión de las pruebas de la IA y cambios dañinos
 eslint.config.js                  configuración del linter con reglas de seguridad
 revision_seguridad.md             informe de la revisión de seguridad (semana 6)
+docs/                             documentos de cada módulo, guía de despliegue, plan de operación e informe final
+.github/workflows/ci.yml          pipeline de GitHub Actions (pruebas en cada push)
 bitacora_ia.md                    registro del uso del asistente de código
 ```
 
