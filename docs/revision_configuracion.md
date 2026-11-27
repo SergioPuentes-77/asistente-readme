@@ -31,6 +31,6 @@ No se ejecutaron `actionlint` ni `hadolint` en esta entrega. Queda como mejora: 
 
 ## 4. Verificación
 
-- [ ] El pipeline se ejecutó en GitHub y el trabajo «Pruebas» salió en verde: [pegar aquí el enlace a la ejecución en la pestaña Actions]
+- [x] El pipeline se ejecutó en GitHub y el trabajo «Pruebas» salió en verde: [https://github.com/SergioPuentes-77/asistente-readme/actions/runs/46063973207]
 - [ ] Hice fallar una prueba a propósito y el pipeline salió en rojo (opcional).
 - [x] No hay claves en `ci.yml` ni en el historial de Git (revisado con búsqueda de `API_KEY=`, `PASSWORD=`, `SECRET=` y `TOKEN=` en todos los commits).
